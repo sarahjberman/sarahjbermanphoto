@@ -12,7 +12,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Montserrat:wght@300;400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Roboto+Mono:wght@300;400&family=Caveat:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.cdnfonts.com/css/anaktoria" rel="stylesheet" />
 
 <style>
   :root {
@@ -32,8 +33,7 @@
     margin: 0;
     min-height: 100%;
     color: var(--ink);
-    font-family: "Fraunces", Georgia, serif;
-    font-optical-sizing: auto;
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
     background-color: var(--cream);
     /* layered cream wall: soft vignette + faint plaster grain */
     background-image:
@@ -43,26 +43,30 @@
     background-attachment: fixed, fixed, fixed;
   }
 
-  /* ---------- the scrolling wall ---------- */
+  /* ---------- the scrolling wall (JS-built masonry columns) ---------- */
   .wall {
     position: relative;
     z-index: 1;
-    column-count: 4;
-    column-gap: clamp(28px, 4vw, 64px);
+    display: flex;
+    justify-content: center;
+    gap: clamp(26px, 4vw, 64px);
     max-width: 1400px;
     margin: 0 auto;
-    padding: clamp(40px, 7vh, 96px) clamp(24px, 5vw, 80px);
+    padding: clamp(40px, 7vh, 96px) clamp(20px, 5vw, 80px);
   }
-  @media (max-width: 1100px) { .wall { column-count: 3; } }
-  @media (max-width: 760px)  { .wall { column-count: 2; column-gap: 22px; padding-left: 18px; padding-right: 18px; } }
-  @media (max-width: 460px)  { .wall { column-count: 1; max-width: 320px; } }
+  .wall .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(58px, 9vh, 112px);
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 234px;
+  }
 
   .polaroid {
     position: relative;
-    break-inside: avoid;
-    margin: 0 auto clamp(58px, 9vh, 112px);
     width: 100%;
-    max-width: 230px;
     perspective: 1200px;
     transform: rotate(var(--r, 0deg));
     transition: transform .5s cubic-bezier(.2,.7,.2,1);
@@ -96,7 +100,6 @@
     transition: transform .7s cubic-bezier(.2,.8,.2,1);
   }
   .flip.l { aspect-ratio: 3.7 / 3; }   /* landscape / horizontal */
-  .flip.s { aspect-ratio: 1 / 1.08; }  /* square-ish */
   .polaroid:hover .flip,
   .polaroid.is-flipped .flip { transform: rotateY(180deg); }
 
@@ -142,7 +145,7 @@
   .face.back .note small {
     display: block;
     margin-top: 10px;
-    font-family: "Montserrat", sans-serif;
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
     font-weight: 300;
     font-size: 10px;
     letter-spacing: .16em;
@@ -175,24 +178,22 @@
   .stage a { pointer-events: auto; }
 
   .stage h1 {
-    font-family: "Fraunces", Georgia, serif;
-    font-weight: 360;
-    font-variation-settings: "opsz" 144;
-    font-size: clamp(36px, 7.4vw, 82px);
-    line-height: 1.05;
-    letter-spacing: .05em;
+    font-family: "Anaktoria", "Hanken Grotesk", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(44px, 8.4vw, 96px);
+    line-height: 1.04;
+    letter-spacing: .04em;
     text-transform: uppercase;
     margin: 0;
     max-width: 12em;
   }
   .stage .tagline {
-    font-style: italic;
-    font-weight: 300;
-    font-variation-settings: "opsz" 28;
-    font-size: clamp(15px, 2.2vw, 22px);
+    font-family: "Roboto Mono", monospace;
+    font-weight: 400;
+    font-size: clamp(12px, 1.7vw, 16px);
     color: var(--ink-soft);
-    margin: 22px 0 0;
-    letter-spacing: .01em;
+    margin: 24px 0 0;
+    letter-spacing: .02em;
   }
   .stage .rule {
     width: 54px;
@@ -201,14 +202,14 @@
     margin: 30px 0;
   }
   .stage .status {
-    font-family: "Montserrat", sans-serif;
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
     font-weight: 300;
-    font-size: 11px;
-    letter-spacing: .34em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: lowercase;
     color: var(--ink-soft);
     margin: 0 0 26px;
-    padding-left: .34em;
+    padding-left: .12em;
   }
   .stage .contact {
     display: flex;
@@ -218,10 +219,10 @@
     flex-wrap: wrap;
   }
   .stage .contact a {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 400;
+    font-family: "Roboto Mono", monospace;
+    font-weight: 300;
     font-size: 11px;
-    letter-spacing: .22em;
+    letter-spacing: .18em;
     text-transform: uppercase;
     text-shadow: none;
     color: var(--ink);
@@ -244,11 +245,11 @@
     bottom: 26px;
     transform: translateX(-50%);
     z-index: 5;
-    font-family: "Montserrat", sans-serif;
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
     font-weight: 300;
-    font-size: 10px;
-    letter-spacing: .3em;
-    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: lowercase;
     color: var(--ink-soft);
     pointer-events: none;
     animation: bob 2.6s ease-in-out infinite;
@@ -284,38 +285,38 @@
 <script>
   /* Placeholder archive. Swap `src` with your own image paths later —
      drop files in /images and set src: "images/your-file.jpg". */
-  /* orient: "p" portrait (vertical) · "l" landscape (horizontal) · "s" square */
+  /* orient: "p" portrait (vertical) · "l" landscape (horizontal) — only two sizes */
   const PHOTOS = [
     { seed: "archive-01", orient: "p", note: "Mara, the morning the snow finally broke." },
     { seed: "archive-02", orient: "l", note: "Grandfather's hands, still keeping time." },
     { seed: "archive-03", orient: "p", note: "The last summer on Eldridge Street." },
-    { seed: "archive-04", orient: "s", note: "Two strangers, one shared umbrella." },
-    { seed: "archive-05", orient: "l", note: "She laughed before I could focus." },
-    { seed: "archive-06", orient: "p", note: "Harbour light, 6:14 a.m." },
-    { seed: "archive-07", orient: "l", note: "Three generations on the same porch step." },
-    { seed: "archive-08", orient: "p", note: "He never let go of her sleeve." },
-    { seed: "archive-09", orient: "s", note: "Quiet between the dances." },
-    { seed: "archive-10", orient: "p", note: "First snow, first steps." },
-    { seed: "archive-11", orient: "l", note: "The baker, before the town woke." },
-    { seed: "archive-12", orient: "p", note: "Goodbye at the platform, again." },
-    { seed: "archive-13", orient: "l", note: "A face I keep meaning to name." },
-    { seed: "archive-14", orient: "p", note: "Afternoon, and nowhere to be." },
-    { seed: "archive-15", orient: "s", note: "The kitchen radio, the slow song." },
-    { seed: "archive-16", orient: "p", note: "Someone's whole world, mid-sentence." },
+    { seed: "archive-04", orient: "l", note: "Two strangers, one shared umbrella." },
+    { seed: "archive-05", orient: "p", note: "She laughed before I could focus." },
+    { seed: "archive-06", orient: "l", note: "Harbour light, 6:14 a.m." },
+    { seed: "archive-07", orient: "p", note: "Three generations on the same porch step." },
+    { seed: "archive-08", orient: "l", note: "He never let go of her sleeve." },
+    { seed: "archive-09", orient: "p", note: "Quiet between the dances." },
+    { seed: "archive-10", orient: "l", note: "First snow, first steps." },
+    { seed: "archive-11", orient: "p", note: "The baker, before the town woke." },
+    { seed: "archive-12", orient: "l", note: "Goodbye at the platform, again." },
+    { seed: "archive-13", orient: "p", note: "A face I keep meaning to name." },
+    { seed: "archive-14", orient: "l", note: "Afternoon, and nowhere to be." },
+    { seed: "archive-15", orient: "p", note: "The kitchen radio, the slow song." },
+    { seed: "archive-16", orient: "l", note: "Someone's whole world, mid-sentence." },
   ];
 
   /* placeholder pixel sizes per orientation, matched to the frame's aspect */
-  const DIMS = { p: [600, 760], l: [760, 580], s: [640, 660] };
+  const DIMS = { p: [600, 760], l: [760, 580] };
   const rotations = [-3.5, 2.2, -1.4, 3.1, -2.6, 1.8, -2.9, 2.7, -1.9, 3.4, -3.1, 1.5];
   const wall = document.getElementById("wall");
 
-  PHOTOS.forEach((p, i) => {
+  /* one print */
+  function makeCard(p, i) {
     const card = document.createElement("figure");
     card.className = "polaroid" + (i % 3 === 1 ? " tape2" : "");
     card.style.setProperty("--r", rotations[i % rotations.length] + "deg");
-    const orient = p.orient || "p";
-    const [w, h] = DIMS[orient] || DIMS.p;
-    /* use a real photo when provided, otherwise a grayscale placeholder */
+    const orient = p.orient === "l" ? "l" : "p";
+    const [w, h] = DIMS[orient];
     const src = p.src || `https://picsum.photos/seed/${p.seed}/${w}/${h}?grayscale`;
     card.innerHTML = `
       <div class="flip ${orient}">
@@ -327,9 +328,42 @@
           <p class="note">${p.note}<small>sarah j berman</small></p>
         </div>
       </div>`;
-    /* tap to flip on touch devices */
     card.addEventListener("click", () => card.classList.toggle("is-flipped"));
-    wall.appendChild(card);
+    return card;
+  }
+
+  /* how many masonry columns at the current width */
+  function colCount() {
+    const w = window.innerWidth;
+    if (w >= 1180) return 4;
+    if (w >= 880)  return 3;
+    if (w >= 560)  return 2;
+    return 1;
+  }
+
+  /* build N columns and deal the prints out round-robin, so the TOP of every
+     column always holds a print — i.e. the top row is always full */
+  let builtCols = -1;
+  function buildWall() {
+    const n = colCount();
+    if (n === builtCols) return;
+    builtCols = n;
+    wall.innerHTML = "";
+    const cols = [];
+    for (let c = 0; c < n; c++) {
+      const col = document.createElement("div");
+      col.className = "col";
+      wall.appendChild(col);
+      cols.push(col);
+    }
+    PHOTOS.forEach((p, i) => cols[i % n].appendChild(makeCard(p, i)));
+  }
+
+  buildWall();
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(buildWall, 150);
   });
 </script>
 </body>

@@ -14,15 +14,17 @@ Open `index.html` and edit directly. The page is self-contained (CSS + a small i
 ### Swapping in your own photos
 
 1. Drop image files into an `images/` folder in this repo.
-2. In the `PHOTOS` array near the bottom of `index.html`, give each entry a `src`
-   and `note`, e.g.
+2. In the `PHOTOS` array near the bottom of `index.html`, give each entry a `src`,
+   an `orient` (`"p"` vertical / `"l"` horizontal — the only two frame sizes), and
+   a `note` (the handwritten caption on the back), e.g.
 
    ```js
-   { src: "images/mara-snow.jpg", note: "Mara, the morning the snow finally broke." },
+   { src: "images/mara-snow.jpg", orient: "p", note: "Mara, the morning the snow finally broke." },
    ```
 
-3. The render loop already prefers `p.src` when present and falls back to a
-   grayscale placeholder otherwise.
+3. The render loop prefers `p.src` when present and falls back to a grayscale
+   placeholder otherwise. The wall lays out as masonry columns (4 / 3 / 2 / 1 by
+   width) and deals prints out round-robin, so the top row is always full.
 
 ## Local preview
 
