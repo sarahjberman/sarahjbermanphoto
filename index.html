@@ -13,9 +13,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Roboto+Mono:wght@300;400&family=Caveat:wght@400;500&display=swap" rel="stylesheet" />
-<link href="https://fonts.cdnfonts.com/css/anaktoria" rel="stylesheet" />
 
 <style>
+  /* self-hosted Anaktoria (George Douros, free for any use) — no third-party CDN */
+  @font-face {
+    font-family: "Anaktoria";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/anaktoria.woff2") format("woff2"),
+         url("fonts/anaktoria.woff") format("woff");
+  }
+
   :root {
     --cream: #f2ece0;
     --cream-deep: #e8e0d0;

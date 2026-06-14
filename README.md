@@ -9,7 +9,14 @@ with a static centered title and flip-to-reveal handwritten captions on each pri
 ## Editing
 
 Open `index.html` and edit directly. The page is self-contained (CSS + a small inline
-`<script>`). Fonts load from Google Fonts; placeholder photos load from picsum.photos.
+`<script>`). The display face **Anaktoria** is self-hosted in [`fonts/`](fonts) (no
+third-party dependency); Roboto Mono, Hanken Grotesk, and Caveat load from Google Fonts.
+Placeholder photos load from picsum.photos until real images are added.
+
+### Fonts
+
+- `fonts/anaktoria.woff2` (+ `.woff` fallback) — Anaktoria by George Douros, free for
+  any use. Declared via `@font-face` at the top of the `<style>` block in `index.html`.
 
 ### Swapping in your own photos
 
