@@ -1,0 +1,32 @@
+# sarahjbermanphoto.com
+
+Placeholder landing page for **sarah j berman photo** — an archival scrapbook wall
+with a static centered title and flip-to-reveal handwritten captions on each print.
+
+- Single static `index.html`, no build step, no dependencies to install.
+- Hosted on GitHub Pages, served at the custom domain in [`CNAME`](CNAME).
+
+## Editing
+
+Open `index.html` and edit directly. The page is self-contained (CSS + a small inline
+`<script>`). Fonts load from Google Fonts; placeholder photos load from picsum.photos.
+
+### Swapping in your own photos
+
+1. Drop image files into an `images/` folder in this repo.
+2. In the `PHOTOS` array near the bottom of `index.html`, give each entry a `src`
+   and `note`, e.g.
+
+   ```js
+   { src: "images/mara-snow.jpg", note: "Mara, the morning the snow finally broke." },
+   ```
+
+3. The render loop already prefers `p.src` when present and falls back to a
+   grayscale placeholder otherwise.
+
+## Local preview
+
+```bash
+python3 -m http.server 8137
+# then open http://localhost:8137
+```

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sarah j berman photo — documenting humans through time</title>
+<meta name="description" content="sarah j berman photo — documenting humans through time. Site under construction." />
+
+<meta property="og:title" content="sarah j berman photo" />
+<meta property="og:description" content="documenting humans through time — site under construction" />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Caveat:wght@400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --cream: #f2ece0;
+    --cream-deep: #e8e0d0;
+    --ink: #2b2620;
+    --ink-soft: #6b6357;
+    --tape: rgba(225, 215, 196, 0.55);
+    --paper: #fffdf8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    background-color: var(--cream);
+    /* layered cream wall: soft vignette + faint plaster grain */
+    background-image:
+      radial-gradient(120% 90% at 50% 30%, rgba(255,253,247,0.55) 0%, rgba(255,253,247,0) 55%),
+      radial-gradient(140% 120% at 50% 100%, rgba(214,203,182,0.45) 0%, rgba(214,203,182,0) 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    background-attachment: fixed, fixed, fixed;
+  }
+
+  /* ---------- the scrolling wall ---------- */
+  .wall {
+    position: relative;
+    z-index: 1;
+    column-count: 4;
+    column-gap: clamp(28px, 4vw, 64px);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: clamp(72px, 12vh, 160px) clamp(24px, 5vw, 80px);
+  }
+  @media (max-width: 1100px) { .wall { column-count: 3; } }
+  @media (max-width: 760px)  { .wall { column-count: 2; column-gap: 22px; padding-left: 18px; padding-right: 18px; } }
+  @media (max-width: 460px)  { .wall { column-count: 1; max-width: 320px; } }
+
+  .polaroid {
+    position: relative;
+    break-inside: avoid;
+    margin: 0 auto clamp(40px, 7vh, 88px);
+    width: 100%;
+    max-width: 240px;
+    perspective: 1200px;
+    transform: rotate(var(--r, 0deg));
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .polaroid:hover { z-index: 20; }
+
+  /* washi / matte tape */
+  .polaroid::before,
+  .polaroid::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    width: 74px;
+    height: 30px;
+    background: var(--tape);
+    box-shadow: 0 2px 6px rgba(120,108,86,0.18);
+    z-index: 6;
+    opacity: .92;
+  }
+  .polaroid::before { left: 50%; transform: translateX(-50%) rotate(-2.5deg); }
+  .polaroid::after  { display: none; }
+  /* two-corner tape variant */
+  .polaroid.tape2::before { left: 8px;  width: 64px; transform: rotate(-24deg); }
+  .polaroid.tape2::after  { display: block; right: 8px; left: auto; width: 64px; transform: rotate(24deg); }
+
+  .flip {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 3.7;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .polaroid:hover .flip,
+  .polaroid.is-flipped .flip { transform: rotateY(180deg); }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    background: var(--paper);
+    padding: 12px 12px 40px;
+    box-shadow:
+      0 1px 1px rgba(60,50,35,0.10),
+      0 14px 28px -14px rgba(60,50,35,0.45);
+    border-radius: 2px;
+  }
+
+  .face.front { display: flex; flex-direction: column; }
+  .face.front img {
+    width: 100%;
+    flex: 1;
+    object-fit: cover;
+    background: #d9d2c4;
+    display: block;
+    filter: grayscale(1) contrast(1.02) brightness(1.02);
+  }
+  .face.front .stamp {
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align: center;
+    padding-top: 10px;
+  }
+
+  .face.back {
+    transform: rotateY(180deg);
+    background: #f6efe1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .face.back .note {
+    font-family: "Caveat", cursive;
+    font-size: clamp(17px, 2.4vw, 21px);
+    line-height: 1.35;
+    color: #514a3d;
+    padding: 18px;
+    transform: rotate(-2deg);
+  }
+  .face.back .note small {
+    display: block;
+    margin-top: 10px;
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #a59c8a;
+  }
+
+  /* ---------- static centre stage ---------- */
+  .halo {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: radial-gradient(62% 52% at 50% 46%, var(--cream) 0%, rgba(242,236,224,0.95) 44%, rgba(242,236,224,0) 78%);
+  }
+
+  .stage {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    padding: 24px;
+    text-shadow: 0 0 16px var(--cream), 0 0 6px var(--cream), 0 1px 2px var(--cream);
+  }
+  .stage a { pointer-events: auto; }
+
+  .stage .kicker {
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+    padding-left: .42em;
+  }
+  .stage h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 300;
+    font-size: clamp(38px, 7vw, 78px);
+    line-height: 1.02;
+    letter-spacing: .01em;
+    margin: 0;
+  }
+  .stage .tagline {
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(16px, 2.4vw, 23px);
+    color: var(--ink-soft);
+    margin: 20px 0 0;
+    letter-spacing: .01em;
+  }
+  .stage .rule {
+    width: 54px;
+    height: 1px;
+    background: rgba(43,38,32,0.35);
+    margin: 30px 0;
+  }
+  .stage .status {
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 26px;
+    padding-left: .34em;
+  }
+  .stage .contact {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: .14em;
+  }
+  .stage .contact a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(43,38,32,0.28);
+    padding-bottom: 3px;
+    transition: border-color .3s, color .3s;
+  }
+  .stage .contact a:hover { color: #000; border-color: rgba(43,38,32,0.7); }
+  .stage .contact .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-soft); }
+
+  .scrollcue {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    z-index: 5;
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    pointer-events: none;
+    animation: bob 2.6s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{ transform: translateX(-50%) translateY(0); opacity:.75 } 50%{ transform: translateX(-50%) translateY(6px); opacity:1 } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .flip, .polaroid { transition: none; }
+    .scrollcue { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="wall" id="wall" aria-label="A scrapbook wall of photographs"></main>
+
+<div class="halo" aria-hidden="true"></div>
+
+<header class="stage">
+  <p class="kicker">est. archives</p>
+  <h1>sarah&nbsp;j&nbsp;berman<br />photo</h1>
+  <p class="tagline">documenting humans through time</p>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="status">site under construction</p>
+  <nav class="contact">
+    <a href="mailto:info@sarahjbermanphoto.com">info@sarahjbermanphoto.com</a>
+    <span class="dot" aria-hidden="true"></span>
+    <a href="https://instagram.com/sjb.archives" target="_blank" rel="noopener">@sjb.archives</a>
+  </nav>
+</header>
+
+<div class="scrollcue" aria-hidden="true">scroll</div>
+
+<script>
+  /* Placeholder archive. Swap `src` with your own image paths later —
+     drop files in /images and set src: "images/your-file.jpg". */
+  const PHOTOS = [
+    { seed: "archive-01", note: "Mara, the morning the snow finally broke." },
+    { seed: "archive-02", note: "Grandfather's hands, still keeping time." },
+    { seed: "archive-03", note: "The last summer on Eldridge Street." },
+    { seed: "archive-04", note: "Two strangers, one shared umbrella." },
+    { seed: "archive-05", note: "She laughed before I could focus." },
+    { seed: "archive-06", note: "Harbour light, 6:14 a.m." },
+    { seed: "archive-07", note: "Three generations on the same porch step." },
+    { seed: "archive-08", note: "He never let go of her sleeve." },
+    { seed: "archive-09", note: "Quiet between the dances." },
+    { seed: "archive-10", note: "First snow, first steps." },
+    { seed: "archive-11", note: "The baker, before the town woke." },
+    { seed: "archive-12", note: "Goodbye at the platform, again." },
+    { seed: "archive-13", note: "A face I keep meaning to name." },
+    { seed: "archive-14", note: "Afternoon, and nowhere to be." },
+    { seed: "archive-15", note: "The kitchen radio, the slow song." },
+    { seed: "archive-16", note: "Someone's whole world, mid-sentence." },
+  ];
+
+  const rotations = [-3.5, 2.2, -1.4, 3.1, -2.6, 1.8, -2.9, 2.7, -1.9, 3.4, -3.1, 1.5];
+  const wall = document.getElementById("wall");
+
+  PHOTOS.forEach((p, i) => {
+    const card = document.createElement("figure");
+    card.className = "polaroid" + (i % 3 === 1 ? " tape2" : "");
+    card.style.setProperty("--r", rotations[i % rotations.length] + "deg");
+    const w = 600, h = 720 + (i % 3) * 80; /* slight height variation */
+    /* use a real photo when provided, otherwise a grayscale placeholder */
+    const src = p.src || `https://picsum.photos/seed/${p.seed}/${w}/${h}?grayscale`;
+    card.innerHTML = `
+      <div class="flip">
+        <div class="face front">
+          <img loading="lazy" alt="${p.src ? p.note : "Archive photograph — placeholder"}"
+               src="${src}" />
+          <figcaption class="stamp">no. ${String(i + 1).padStart(2, "0")}</figcaption>
+        </div>
+        <div class="face back">
+          <p class="note">${p.note}<small>sarah j berman</small></p>
+        </div>
+      </div>`;
+    /* tap to flip on touch devices */
+    card.addEventListener("click", () => card.classList.toggle("is-flipped"));
+    wall.appendChild(card);
+  });
+</script>
+</body>
+</html>
