@@ -100,7 +100,11 @@
     transition: transform .7s cubic-bezier(.2,.8,.2,1);
   }
   .flip.l { aspect-ratio: 3.7 / 3; }   /* landscape / horizontal */
-  .polaroid:hover .flip,
+  /* desktop: flip on hover */
+  @media (hover: hover) {
+    .polaroid:hover .flip { transform: rotateY(180deg); }
+  }
+  /* mobile / touch: flip on tap (class toggled in JS) */
   .polaroid.is-flipped .flip { transform: rotateY(180deg); }
 
   .face {
@@ -136,21 +140,12 @@
   }
   .face.back .note {
     font-family: "Caveat", cursive;
-    font-size: clamp(17px, 2.4vw, 21px);
-    line-height: 1.35;
+    font-weight: 400;
+    font-size: clamp(18px, 2.5vw, 22px);
+    line-height: 1.4;
     color: #514a3d;
-    padding: 18px;
+    padding: 20px;
     transform: rotate(-2deg);
-  }
-  .face.back .note small {
-    display: block;
-    margin-top: 10px;
-    font-family: "Hanken Grotesk", system-ui, sans-serif;
-    font-weight: 300;
-    font-size: 10px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: #a59c8a;
   }
 
   /* ---------- static centre stage ---------- */
@@ -180,36 +175,31 @@
   .stage h1 {
     font-family: "Anaktoria", "Hanken Grotesk", Georgia, serif;
     font-weight: 400;
-    font-size: clamp(44px, 8.4vw, 96px);
-    line-height: 1.04;
-    letter-spacing: .04em;
-    text-transform: uppercase;
+    font-size: clamp(34px, 5.4vw, 58px);
+    line-height: 1.1;
+    letter-spacing: .01em;
+    text-transform: lowercase;
     margin: 0;
-    max-width: 12em;
+    max-width: 14em;
   }
   .stage .tagline {
     font-family: "Roboto Mono", monospace;
-    font-weight: 400;
-    font-size: clamp(12px, 1.7vw, 16px);
+    font-weight: 300;
+    font-size: clamp(12px, 1.5vw, 14px);
+    line-height: 1.5;
     color: var(--ink-soft);
-    margin: 24px 0 0;
-    letter-spacing: .02em;
-  }
-  .stage .rule {
-    width: 54px;
-    height: 1px;
-    background: rgba(43,38,32,0.35);
-    margin: 30px 0;
+    margin: 18px 0 0;
+    letter-spacing: .04em;
   }
   .stage .status {
     font-family: "Hanken Grotesk", system-ui, sans-serif;
     font-weight: 300;
-    font-size: 13px;
-    letter-spacing: .12em;
+    font-size: 12px;
+    letter-spacing: .14em;
     text-transform: lowercase;
     color: var(--ink-soft);
-    margin: 0 0 26px;
-    padding-left: .12em;
+    margin: clamp(34px, 5vh, 48px) 0 18px;
+    padding-left: .14em;
   }
   .stage .contact {
     display: flex;
@@ -272,7 +262,6 @@
 <header class="stage">
   <h1>sarah j berman</h1>
   <p class="tagline">documenting humans through time</p>
-  <div class="rule" aria-hidden="true"></div>
   <p class="status">site under construction</p>
   <nav class="contact">
     <a href="mailto:info@sarahjbermanphoto.com">Email</a>
@@ -309,6 +298,7 @@
   const DIMS = { p: [600, 760], l: [760, 580] };
   const rotations = [-3.5, 2.2, -1.4, 3.1, -2.6, 1.8, -2.9, 2.7, -1.9, 3.4, -3.1, 1.5];
   const wall = document.getElementById("wall");
+  const CAN_HOVER = window.matchMedia("(hover: hover)").matches;
 
   /* one print */
   function makeCard(p, i) {
@@ -325,10 +315,11 @@
                src="${src}" />
         </div>
         <div class="face back">
-          <p class="note">${p.note}<small>sarah j berman</small></p>
+          <p class="note">${p.note}</p>
         </div>
       </div>`;
-    card.addEventListener("click", () => card.classList.toggle("is-flipped"));
+    /* desktop flips on hover (CSS); touch devices flip on tap */
+    if (!CAN_HOVER) card.addEventListener("click", () => card.classList.toggle("is-flipped"));
     return card;
   }
 
