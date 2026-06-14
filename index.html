@@ -39,7 +39,7 @@
     background-image:
       radial-gradient(120% 90% at 50% 30%, rgba(255,253,247,0.55) 0%, rgba(255,253,247,0) 55%),
       radial-gradient(140% 120% at 50% 100%, rgba(214,203,182,0.45) 0%, rgba(214,203,182,0) 60%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
     background-attachment: fixed, fixed, fixed;
   }
 
@@ -51,7 +51,7 @@
     column-gap: clamp(28px, 4vw, 64px);
     max-width: 1400px;
     margin: 0 auto;
-    padding: clamp(72px, 12vh, 160px) clamp(24px, 5vw, 80px);
+    padding: clamp(40px, 7vh, 96px) clamp(24px, 5vw, 80px);
   }
   @media (max-width: 1100px) { .wall { column-count: 3; } }
   @media (max-width: 760px)  { .wall { column-count: 2; column-gap: 22px; padding-left: 18px; padding-right: 18px; } }
@@ -91,10 +91,12 @@
   .flip {
     position: relative;
     width: 100%;
-    aspect-ratio: 3 / 3.7;
+    aspect-ratio: 3 / 3.7;        /* portrait (default) */
     transform-style: preserve-3d;
     transition: transform .7s cubic-bezier(.2,.8,.2,1);
   }
+  .flip.l { aspect-ratio: 3.7 / 3; }   /* landscape / horizontal */
+  .flip.s { aspect-ratio: 1 / 1.08; }  /* square-ish */
   .polaroid:hover .flip,
   .polaroid.is-flipped .flip { transform: rotateY(180deg); }
 
@@ -111,10 +113,11 @@
     border-radius: 2px;
   }
 
-  .face.front { display: flex; flex-direction: column; }
+  .face.front { display: flex; flex-direction: column; overflow: hidden; }
   .face.front img {
     width: 100%;
     flex: 1;
+    min-height: 0;            /* keep the image inside the white frame */
     object-fit: cover;
     background: #d9d2c4;
     display: block;
@@ -153,7 +156,7 @@
     inset: 0;
     z-index: 4;
     pointer-events: none;
-    background: radial-gradient(62% 52% at 50% 46%, var(--cream) 0%, rgba(242,236,224,0.95) 44%, rgba(242,236,224,0) 78%);
+    background: radial-gradient(52% 38% at 50% 47%, var(--cream) 0%, rgba(242,236,224,0.9) 48%, rgba(242,236,224,0) 82%);
   }
 
   .stage {
@@ -173,21 +176,23 @@
 
   .stage h1 {
     font-family: "Fraunces", Georgia, serif;
-    font-weight: 340;
+    font-weight: 360;
     font-variation-settings: "opsz" 144;
-    font-size: clamp(40px, 7.4vw, 84px);
-    line-height: 1.0;
-    letter-spacing: -0.005em;
+    font-size: clamp(36px, 7.4vw, 82px);
+    line-height: 1.05;
+    letter-spacing: .05em;
+    text-transform: uppercase;
     margin: 0;
+    max-width: 12em;
   }
   .stage .tagline {
     font-style: italic;
-    font-weight: 380;
-    font-variation-settings: "opsz" 40;
-    font-size: clamp(16px, 2.4vw, 24px);
+    font-weight: 300;
+    font-variation-settings: "opsz" 28;
+    font-size: clamp(15px, 2.2vw, 22px);
     color: var(--ink-soft);
-    margin: 24px 0 0;
-    letter-spacing: .005em;
+    margin: 22px 0 0;
+    letter-spacing: .01em;
   }
   .stage .rule {
     width: 54px;
@@ -222,8 +227,8 @@
     color: var(--ink);
     text-decoration: none;
     border: 1px solid rgba(43,38,32,0.4);
-    border-radius: 2px;
-    padding: 13px 30px 13px 32px;
+    border-radius: 999px;
+    padding: 13px 34px 13px 36px;
     background: rgba(255,253,247,0.45);
     transition: background .35s ease, color .35s ease, border-color .35s ease;
   }
@@ -264,7 +269,7 @@
 <div class="halo" aria-hidden="true"></div>
 
 <header class="stage">
-  <h1>sarah&nbsp;j&nbsp;berman<br />photo</h1>
+  <h1>sarah j berman</h1>
   <p class="tagline">documenting humans through time</p>
   <div class="rule" aria-hidden="true"></div>
   <p class="status">site under construction</p>
@@ -279,25 +284,28 @@
 <script>
   /* Placeholder archive. Swap `src` with your own image paths later —
      drop files in /images and set src: "images/your-file.jpg". */
+  /* orient: "p" portrait (vertical) · "l" landscape (horizontal) · "s" square */
   const PHOTOS = [
-    { seed: "archive-01", note: "Mara, the morning the snow finally broke." },
-    { seed: "archive-02", note: "Grandfather's hands, still keeping time." },
-    { seed: "archive-03", note: "The last summer on Eldridge Street." },
-    { seed: "archive-04", note: "Two strangers, one shared umbrella." },
-    { seed: "archive-05", note: "She laughed before I could focus." },
-    { seed: "archive-06", note: "Harbour light, 6:14 a.m." },
-    { seed: "archive-07", note: "Three generations on the same porch step." },
-    { seed: "archive-08", note: "He never let go of her sleeve." },
-    { seed: "archive-09", note: "Quiet between the dances." },
-    { seed: "archive-10", note: "First snow, first steps." },
-    { seed: "archive-11", note: "The baker, before the town woke." },
-    { seed: "archive-12", note: "Goodbye at the platform, again." },
-    { seed: "archive-13", note: "A face I keep meaning to name." },
-    { seed: "archive-14", note: "Afternoon, and nowhere to be." },
-    { seed: "archive-15", note: "The kitchen radio, the slow song." },
-    { seed: "archive-16", note: "Someone's whole world, mid-sentence." },
+    { seed: "archive-01", orient: "p", note: "Mara, the morning the snow finally broke." },
+    { seed: "archive-02", orient: "l", note: "Grandfather's hands, still keeping time." },
+    { seed: "archive-03", orient: "p", note: "The last summer on Eldridge Street." },
+    { seed: "archive-04", orient: "s", note: "Two strangers, one shared umbrella." },
+    { seed: "archive-05", orient: "l", note: "She laughed before I could focus." },
+    { seed: "archive-06", orient: "p", note: "Harbour light, 6:14 a.m." },
+    { seed: "archive-07", orient: "l", note: "Three generations on the same porch step." },
+    { seed: "archive-08", orient: "p", note: "He never let go of her sleeve." },
+    { seed: "archive-09", orient: "s", note: "Quiet between the dances." },
+    { seed: "archive-10", orient: "p", note: "First snow, first steps." },
+    { seed: "archive-11", orient: "l", note: "The baker, before the town woke." },
+    { seed: "archive-12", orient: "p", note: "Goodbye at the platform, again." },
+    { seed: "archive-13", orient: "l", note: "A face I keep meaning to name." },
+    { seed: "archive-14", orient: "p", note: "Afternoon, and nowhere to be." },
+    { seed: "archive-15", orient: "s", note: "The kitchen radio, the slow song." },
+    { seed: "archive-16", orient: "p", note: "Someone's whole world, mid-sentence." },
   ];
 
+  /* placeholder pixel sizes per orientation, matched to the frame's aspect */
+  const DIMS = { p: [600, 760], l: [760, 580], s: [640, 660] };
   const rotations = [-3.5, 2.2, -1.4, 3.1, -2.6, 1.8, -2.9, 2.7, -1.9, 3.4, -3.1, 1.5];
   const wall = document.getElementById("wall");
 
@@ -305,11 +313,12 @@
     const card = document.createElement("figure");
     card.className = "polaroid" + (i % 3 === 1 ? " tape2" : "");
     card.style.setProperty("--r", rotations[i % rotations.length] + "deg");
-    const w = 600, h = 720 + (i % 3) * 80; /* slight height variation */
+    const orient = p.orient || "p";
+    const [w, h] = DIMS[orient] || DIMS.p;
     /* use a real photo when provided, otherwise a grayscale placeholder */
     const src = p.src || `https://picsum.photos/seed/${p.seed}/${w}/${h}?grayscale`;
     card.innerHTML = `
-      <div class="flip">
+      <div class="flip ${orient}">
         <div class="face front">
           <img loading="lazy" alt="${p.src ? p.note : "Archive photograph — placeholder"}"
                src="${src}" />
