@@ -162,7 +162,14 @@
     inset: 0;
     z-index: 4;
     pointer-events: none;
-    background: radial-gradient(34% 26% at 50% 48%, var(--cream) 0%, rgba(242,236,224,0.82) 52%, rgba(242,236,224,0) 100%);
+    background: radial-gradient(34% 26% at 50% 48%, var(--cream) 0%, var(--cream) 20%, rgba(242,236,224,0.82) 56%, rgba(242,236,224,0) 100%);
+  }
+  /* on phones the lockup is taller than the halo reaches — enlarge it and
+     keep a solid opaque core so the centre text stays legible over photos */
+  @media (max-width: 560px) {
+    .halo {
+      background: radial-gradient(64% 34% at 50% 50%, var(--cream) 0%, var(--cream) 42%, rgba(242,236,224,0.92) 74%, rgba(242,236,224,0) 100%);
+    }
   }
 
   .stage {
