@@ -58,8 +58,8 @@
     z-index: 1;
     display: flex;
     justify-content: center;
-    gap: clamp(20px, 2.6vw, 44px);
-    max-width: 1500px;
+    gap: clamp(24px, 3vw, 56px);
+    max-width: 1560px;
     margin: 0 auto;
     padding: clamp(40px, 7vh, 96px) clamp(16px, 3vw, 56px);
   }
@@ -67,15 +67,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(58px, 9vh, 112px);
+    gap: clamp(60px, 9vh, 116px);
     flex: 1 1 0;
     min-width: 0;
-    max-width: 220px;
-  }
-  /* empty central channel so the photos sit clear of the centre lockup */
-  .wall .channel {
-    flex: 0 0 clamp(250px, 26vw, 400px);
-    align-self: stretch;
+    max-width: 300px;
   }
 
   .polaroid {
@@ -127,7 +122,7 @@
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     background: var(--paper);
-    padding: 12px 12px 40px;
+    padding: 12px;
     box-shadow:
       0 1px 1px rgba(60,50,35,0.10),
       0 14px 28px -14px rgba(60,50,35,0.45);
@@ -142,7 +137,6 @@
     object-fit: cover;
     background: #d9d2c4;
     display: block;
-    filter: grayscale(1) contrast(1.02) brightness(1.02);
   }
   .face.back {
     transform: rotateY(180deg);
@@ -168,7 +162,7 @@
     inset: 0;
     z-index: 4;
     pointer-events: none;
-    background: radial-gradient(42% 32% at 50% 48%, var(--cream) 0%, rgba(242,236,224,0.88) 50%, rgba(242,236,224,0) 84%);
+    background: radial-gradient(34% 26% at 50% 48%, var(--cream) 0%, rgba(242,236,224,0.82) 52%, rgba(242,236,224,0) 100%);
   }
 
   .stage {
@@ -349,18 +343,18 @@
     return card;
   }
 
-  /* how many masonry columns at the current width (even counts keep a clean
-     centre channel; 1 column on phones) */
+  /* how many masonry columns at the current width */
   function colCount() {
     const w = window.innerWidth;
-    if (w >= 1080) return 4;
-    if (w >= 680)  return 2;
+    if (w >= 1180) return 4;
+    if (w >= 880)  return 3;
+    if (w >= 560)  return 2;
     return 1;
   }
 
   /* build N columns and deal the prints out round-robin, so the TOP of every
-     column always holds a print — i.e. the top row is always full. For even
-     N, split the columns into two halves with an empty centre channel. */
+     column always holds a print — i.e. the top row is always full, and photos
+     surround the centre text on all sides */
   let builtCols = -1;
   function buildWall() {
     const n = colCount();
@@ -371,18 +365,8 @@
     for (let c = 0; c < n; c++) {
       const col = document.createElement("div");
       col.className = "col";
+      wall.appendChild(col);
       cols.push(col);
-    }
-    if (n >= 2) {
-      const half = n / 2;
-      cols.slice(0, half).forEach((c) => wall.appendChild(c));
-      const channel = document.createElement("div");
-      channel.className = "channel";
-      channel.setAttribute("aria-hidden", "true");
-      wall.appendChild(channel);
-      cols.slice(half).forEach((c) => wall.appendChild(c));
-    } else {
-      wall.appendChild(cols[0]);
     }
     PHOTOS.forEach((p, i) => cols[i % n].appendChild(makeCard(p, i)));
   }
