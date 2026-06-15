@@ -1,2 +1,5 @@
 .DS_Store
 .claude/
+
+# Full-res originals stay local only; the site serves the optimized copies in images/
+images/originals/

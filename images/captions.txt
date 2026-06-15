@@ -1,0 +1,18 @@
+# Handwritten captions for the back of each print.
+#
+# Fill in a caption after each `::` below. The list is in WALL ORDER
+# (the order the photos appear, top-left first). Keep them fairly short
+# so they fit the card back. Leave any blank to keep that back empty.
+#
+# Once you've filled these in, tell me and I'll wire them onto the prints.
+
+sjbphoto-30.jpg    ::
+rockher-24.jpg     ::
+sjbphoto-109.jpg   ::
+summer-18-382.jpg  ::
+sjbphoto-148.jpg   ::
+z44a6547.jpg       ::
+sjbphoto-41.jpg    ::
+z44a9518.jpg       ::
+sjbphoto-83.jpg    ::
+17220027.jpg       ::

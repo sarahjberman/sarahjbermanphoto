@@ -283,27 +283,22 @@
 <script>
   /* Placeholder archive. Swap `src` with your own image paths later —
      drop files in /images and set src: "images/your-file.jpg". */
-  /* orient: "p" portrait (vertical) · "l" landscape (horizontal) — only two sizes */
+  /* Real photographs. orient: "p" portrait · "l" landscape (the two frame sizes).
+     `note` = handwritten caption on the back — fill these in from images/captions.txt. */
   const PHOTOS = [
-    { seed: "archive-01", orient: "p", note: "Mara, the morning the snow finally broke." },
-    { seed: "archive-02", orient: "l", note: "Grandfather's hands, still keeping time." },
-    { seed: "archive-03", orient: "p", note: "The last summer on Eldridge Street." },
-    { seed: "archive-04", orient: "l", note: "Two strangers, one shared umbrella." },
-    { seed: "archive-05", orient: "p", note: "She laughed before I could focus." },
-    { seed: "archive-06", orient: "l", note: "Harbour light, 6:14 a.m." },
-    { seed: "archive-07", orient: "p", note: "Three generations on the same porch step." },
-    { seed: "archive-08", orient: "l", note: "He never let go of her sleeve." },
-    { seed: "archive-09", orient: "p", note: "Quiet between the dances." },
-    { seed: "archive-10", orient: "l", note: "First snow, first steps." },
-    { seed: "archive-11", orient: "p", note: "The baker, before the town woke." },
-    { seed: "archive-12", orient: "l", note: "Goodbye at the platform, again." },
-    { seed: "archive-13", orient: "p", note: "A face I keep meaning to name." },
-    { seed: "archive-14", orient: "l", note: "Afternoon, and nowhere to be." },
-    { seed: "archive-15", orient: "p", note: "The kitchen radio, the slow song." },
-    { seed: "archive-16", orient: "l", note: "Someone's whole world, mid-sentence." },
+    { src: "images/sjbphoto-30.jpg",    orient: "l", note: "" },
+    { src: "images/rockher-24.jpg",     orient: "p", note: "" },
+    { src: "images/sjbphoto-109.jpg",   orient: "l", note: "" },
+    { src: "images/summer-18-382.jpg",  orient: "p", note: "" },
+    { src: "images/sjbphoto-148.jpg",   orient: "l", note: "" },
+    { src: "images/z44a6547.jpg",       orient: "p", note: "" },
+    { src: "images/sjbphoto-41.jpg",    orient: "l", note: "" },
+    { src: "images/z44a9518.jpg",       orient: "p", note: "" },
+    { src: "images/sjbphoto-83.jpg",    orient: "l", note: "" },
+    { src: "images/17220027.jpg",       orient: "l", note: "" },
   ];
 
-  /* placeholder pixel sizes per orientation, matched to the frame's aspect */
+  /* placeholder pixel sizes per orientation (only used if a `src` is missing) */
   const DIMS = { p: [600, 760], l: [760, 580] };
   const rotations = [-3.5, 2.2, -1.4, 3.1, -2.6, 1.8, -2.9, 2.7, -1.9, 3.4, -3.1, 1.5];
   const wall = document.getElementById("wall");
@@ -320,7 +315,7 @@
     card.innerHTML = `
       <div class="flip ${orient}">
         <div class="face front">
-          <img loading="lazy" alt="${p.src ? p.note : "Archive photograph — placeholder"}"
+          <img loading="lazy" alt="${p.note || "Photograph by sarah j berman"}"
                src="${src}" />
         </div>
         <div class="face back">
