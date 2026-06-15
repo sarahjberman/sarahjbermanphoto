@@ -58,10 +58,10 @@
     z-index: 1;
     display: flex;
     justify-content: center;
-    gap: clamp(26px, 4vw, 64px);
-    max-width: 1400px;
+    gap: clamp(20px, 2.6vw, 44px);
+    max-width: 1500px;
     margin: 0 auto;
-    padding: clamp(40px, 7vh, 96px) clamp(20px, 5vw, 80px);
+    padding: clamp(40px, 7vh, 96px) clamp(16px, 3vw, 56px);
   }
   .wall .col {
     display: flex;
@@ -70,7 +70,12 @@
     gap: clamp(58px, 9vh, 112px);
     flex: 1 1 0;
     min-width: 0;
-    max-width: 234px;
+    max-width: 220px;
+  }
+  /* empty central channel so the photos sit clear of the centre lockup */
+  .wall .channel {
+    flex: 0 0 clamp(250px, 26vw, 400px);
+    align-self: stretch;
   }
 
   .polaroid {
@@ -163,7 +168,7 @@
     inset: 0;
     z-index: 4;
     pointer-events: none;
-    background: radial-gradient(52% 38% at 50% 47%, var(--cream) 0%, rgba(242,236,224,0.9) 48%, rgba(242,236,224,0) 82%);
+    background: radial-gradient(42% 32% at 50% 48%, var(--cream) 0%, rgba(242,236,224,0.88) 50%, rgba(242,236,224,0) 84%);
   }
 
   .stage {
@@ -184,8 +189,8 @@
   .stage h1 {
     font-family: "Anaktoria", "Hanken Grotesk", Georgia, serif;
     font-weight: 400;
-    font-size: clamp(34px, 5.4vw, 58px);
-    line-height: 1.1;
+    font-size: clamp(29px, 4.6vw, 50px);
+    line-height: 1.06;
     letter-spacing: .01em;
     text-transform: lowercase;
     margin: 0;
@@ -194,28 +199,29 @@
   .stage .tagline {
     font-family: "Roboto Mono", monospace;
     font-weight: 300;
-    font-size: clamp(12px, 1.5vw, 14px);
+    font-size: clamp(11px, 1.4vw, 13px);
     line-height: 1.5;
     color: var(--ink-soft);
-    margin: 18px 0 0;
+    margin: 12px 0 0;
     letter-spacing: .04em;
+  }
+  .stage .contact {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
   }
   .stage .status {
     font-family: "Hanken Grotesk", system-ui, sans-serif;
     font-weight: 300;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: .14em;
     text-transform: lowercase;
     color: var(--ink-soft);
-    margin: clamp(34px, 5vh, 48px) 0 18px;
+    margin: 18px 0 0;
     padding-left: .14em;
-  }
-  .stage .contact {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
   }
   .stage .contact a {
     font-family: "Roboto Mono", monospace;
@@ -228,7 +234,7 @@
     text-decoration: none;
     border: 1px solid rgba(43,38,32,0.4);
     border-radius: 999px;
-    padding: 13px 34px 13px 36px;
+    padding: 11px 28px 11px 30px;
     background: rgba(255,253,247,0.45);
     transition: background .35s ease, color .35s ease, border-color .35s ease;
   }
@@ -271,11 +277,11 @@
 <header class="stage">
   <h1>sarah j berman</h1>
   <p class="tagline">documenting humans through time</p>
-  <p class="status">site under construction</p>
   <nav class="contact">
     <a href="mailto:info@sarahjbermanphoto.com">Email</a>
     <a href="https://instagram.com/sjb.archives" target="_blank" rel="noopener">Instagram</a>
   </nav>
+  <p class="status">site under construction</p>
 </header>
 
 <div class="scrollcue" aria-hidden="true">scroll</div>
@@ -327,17 +333,18 @@
     return card;
   }
 
-  /* how many masonry columns at the current width */
+  /* how many masonry columns at the current width (even counts keep a clean
+     centre channel; 1 column on phones) */
   function colCount() {
     const w = window.innerWidth;
-    if (w >= 1180) return 4;
-    if (w >= 880)  return 3;
-    if (w >= 560)  return 2;
+    if (w >= 1080) return 4;
+    if (w >= 680)  return 2;
     return 1;
   }
 
   /* build N columns and deal the prints out round-robin, so the TOP of every
-     column always holds a print — i.e. the top row is always full */
+     column always holds a print — i.e. the top row is always full. For even
+     N, split the columns into two halves with an empty centre channel. */
   let builtCols = -1;
   function buildWall() {
     const n = colCount();
@@ -348,8 +355,18 @@
     for (let c = 0; c < n; c++) {
       const col = document.createElement("div");
       col.className = "col";
-      wall.appendChild(col);
       cols.push(col);
+    }
+    if (n >= 2) {
+      const half = n / 2;
+      cols.slice(0, half).forEach((c) => wall.appendChild(c));
+      const channel = document.createElement("div");
+      channel.className = "channel";
+      channel.setAttribute("aria-hidden", "true");
+      wall.appendChild(channel);
+      cols.slice(half).forEach((c) => wall.appendChild(c));
+    } else {
+      wall.appendChild(cols[0]);
     }
     PHOTOS.forEach((p, i) => cols[i % n].appendChild(makeCard(p, i)));
   }
