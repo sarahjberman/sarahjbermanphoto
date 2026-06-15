@@ -6,13 +6,29 @@
 #
 # Once you've filled these in, tell me and I'll wire them onto the prints.
 
-sjbphoto-30.jpg    ::
-rockher-24.jpg     ::
-sjbphoto-109.jpg   ::
-summer-18-382.jpg  ::
-sjbphoto-148.jpg   ::
-z44a6547.jpg       ::
-sjbphoto-41.jpg    ::
-z44a9518.jpg       ::
-sjbphoto-83.jpg    ::
-17220027.jpg       ::
+sjbphoto-30.jpg                          ::
+rockher-24.jpg                           ::
+sjbphoto-109.jpg                         ::
+summer-18-382.jpg                        ::
+allie-tom-wedding19-356.jpg              ::
+sjbphoto-148.jpg                         ::
+kc-engagement-106.jpg                    ::
+c-a-engagement-45.jpg                    ::
+jadejosh-01.jpg                          ::
+z44a6547.jpg                             ::
+kr-engagement-137.jpg                    ::
+sjbphoto-41.jpg                          ::
+kt-engagement-19-37.jpg                  ::
+odell-1001.jpg                           ::
+bs-engagement-51.jpg                     ::
+bw-engagement19-140-min.jpg              ::
+sg-engagement-23.jpg                     ::
+kashfitahmid-01.jpg                      ::
+jadejosh-03.jpg                          ::
+kr-engagement-31.jpg                     ::
+cd-engagement-43.jpg                     ::
+sarah-j-berman-02.jpg                    ::
+kc-engagement-122.jpg                    ::
+sjbphoto-83.jpg                          ::
+17220027.jpg                             ::
+screenshot-2026-06-14-at-8-57-32-pm.jpg  ::
