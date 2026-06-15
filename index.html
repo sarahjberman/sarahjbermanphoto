@@ -238,27 +238,9 @@
     border-color: var(--ink);
   }
 
-  .scrollcue {
-    position: fixed;
-    left: 50%;
-    bottom: 26px;
-    transform: translateX(-50%);
-    z-index: 5;
-    font-family: "Hanken Grotesk", system-ui, sans-serif;
-    font-weight: 300;
-    font-size: 11px;
-    letter-spacing: .18em;
-    text-transform: lowercase;
-    color: var(--ink-soft);
-    pointer-events: none;
-    animation: bob 2.6s ease-in-out infinite;
-  }
-  @keyframes bob { 0%,100%{ transform: translateX(-50%) translateY(0); opacity:.75 } 50%{ transform: translateX(-50%) translateY(6px); opacity:1 } }
-
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .flip, .polaroid { transition: none; }
-    .scrollcue { animation: none; }
   }
 </style>
 </head>
@@ -278,7 +260,6 @@
   <p class="status">site under construction</p>
 </header>
 
-<div class="scrollcue" aria-hidden="true">scroll</div>
 
 <script>
   /* Placeholder archive. Swap `src` with your own image paths later —
