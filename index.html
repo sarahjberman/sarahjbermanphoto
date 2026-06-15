@@ -286,30 +286,30 @@
   /* Real photographs. orient: "p" portrait · "l" landscape (the two frame sizes).
      `note` = handwritten caption on the back — fill these in from images/captions.txt. */
   const PHOTOS = [
-    { src: "images/sjbphoto-30.jpg",                         orient: "l", note: "" },
-    { src: "images/rockher-24.jpg",                          orient: "p", note: "" },
-    { src: "images/sjbphoto-109.jpg",                        orient: "l", note: "" },
-    { src: "images/summer-18-382.jpg",                       orient: "p", note: "" },
-    { src: "images/allie-tom-wedding19-356.jpg",             orient: "l", note: "" },
-    { src: "images/sjbphoto-148.jpg",                        orient: "l", note: "" },
-    { src: "images/kc-engagement-106.jpg",                   orient: "p", note: "" },
-    { src: "images/c-a-engagement-45.jpg",                   orient: "l", note: "" },
-    { src: "images/jadejosh-01.jpg",                         orient: "l", note: "" },
-    { src: "images/z44a6547.jpg",                            orient: "p", note: "" },
-    { src: "images/kr-engagement-137.jpg",                   orient: "l", note: "" },
-    { src: "images/sjbphoto-41.jpg",                         orient: "l", note: "" },
-    { src: "images/odell-1001.jpg",                          orient: "l", note: "" },
-    { src: "images/bw-engagement19-140-min.jpg",             orient: "p", note: "" },
-    { src: "images/sg-engagement-23.jpg",                    orient: "l", note: "" },
-    { src: "images/kashfitahmid-01.jpg",                     orient: "l", note: "" },
-    { src: "images/jadejosh-03.jpg",                         orient: "p", note: "" },
-    { src: "images/kr-engagement-31.jpg",                    orient: "l", note: "" },
-    { src: "images/cd-engagement-43.jpg",                    orient: "l", note: "" },
-    { src: "images/sarah-j-berman-02.jpg",                   orient: "p", note: "" },
-    { src: "images/kc-engagement-122.jpg",                   orient: "l", note: "" },
-    { src: "images/sjbphoto-83.jpg",                         orient: "l", note: "" },
-    { src: "images/17220027.jpg",                            orient: "l", note: "" },
-    { src: "images/screenshot-2026-06-14-at-8-57-32-pm.jpg", orient: "l", note: "" },
+    { src: "images/sjbphoto-30.jpg",                         orient: "l", note: "alyssa, in our home town" },
+    { src: "images/rockher-24.jpg",                          orient: "p", note: "alyssa & gage for rockher jewelry" },
+    { src: "images/sjbphoto-109.jpg",                        orient: "l", note: "an audience watches a performance at the no-theme festival" },
+    { src: "images/summer-18-382.jpg",                       orient: "p", note: "pepe relaxing on the back porch" },
+    { src: "images/allie-tom-wedding19-356.jpg",             orient: "l", note: "allie & tom, barefoot, just eloped" },
+    { src: "images/sjbphoto-148.jpg",                        orient: "l", note: "a proposal in the mountains of upstate ny" },
+    { src: "images/kc-engagement-106.jpg",                   orient: "p", note: "kelly & chris at home on their rooftop in brooklyn" },
+    { src: "images/c-a-engagement-45.jpg",                   orient: "l", note: "christina & andy, a fall picnic at dusk" },
+    { src: "images/jadejosh-01.jpg",                         orient: "l", note: "jade & josh, just married in the rocky mountains" },
+    { src: "images/z44a6547.jpg",                            orient: "p", note: "gage, for david wellington" },
+    { src: "images/kr-engagement-137.jpg",                   orient: "l", note: "kristy & rob just after sunset" },
+    { src: "images/sjbphoto-41.jpg",                         orient: "l", note: "domiana & joe's first look" },
+    { src: "images/odell-1001.jpg",                          orient: "l", note: "taylor & sean, sunset at their reception" },
+    { src: "images/bw-engagement19-140-min.jpg",             orient: "p", note: "brittany & walter, golden hour above the lake" },
+    { src: "images/sg-engagement-23.jpg",                    orient: "l", note: "steph & greg in the forest, ny" },
+    { src: "images/kashfitahmid-01.jpg",                     orient: "l", note: "kashfi & tahmid on day 3 of celebrations" },
+    { src: "images/jadejosh-03.jpg",                         orient: "p", note: "jade & josh and the dreamiest dress in colorado" },
+    { src: "images/kr-engagement-31.jpg",                    orient: "l", note: "kristy & rob in summer" },
+    { src: "images/cd-engagement-43.jpg",                    orient: "l", note: "ciara & dan at the start of summer (not pictured: their cat and dog came too)" },
+    { src: "images/sarah-j-berman-02.jpg",                   orient: "p", note: "macy on her wedding day, in colorado" },
+    { src: "images/kc-engagement-122.jpg",                   orient: "l", note: "kelly & chris dancing above nyc" },
+    { src: "images/sjbphoto-83.jpg",                         orient: "l", note: "first look walking down the aisle" },
+    { src: "images/17220027.jpg",                            orient: "l", note: "alyssa, in our home town" },
+    { src: "images/screenshot-2026-06-14-at-8-57-32-pm.jpg", orient: "l", note: "taylor & sean playing at sunset on their wedding day" },
   ];
 
   /* placeholder pixel sizes per orientation (only used if a `src` is missing) */
@@ -317,6 +317,7 @@
   const rotations = [-3.5, 2.2, -1.4, 3.1, -2.6, 1.8, -2.9, 2.7, -1.9, 3.4, -3.1, 1.5];
   const wall = document.getElementById("wall");
   const CAN_HOVER = window.matchMedia("(hover: hover)").matches;
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   /* one print */
   function makeCard(p, i) {
@@ -326,19 +327,37 @@
     const orient = p.orient === "l" ? "l" : "p";
     const [w, h] = DIMS[orient];
     const src = p.src || `https://picsum.photos/seed/${p.seed}/${w}/${h}?grayscale`;
+    const note = esc(p.note || "");
     card.innerHTML = `
       <div class="flip ${orient}">
         <div class="face front">
-          <img loading="lazy" alt="${p.note || "Photograph by sarah j berman"}"
+          <img loading="lazy" alt="${note || "Photograph by sarah j berman"}"
                src="${src}" />
         </div>
         <div class="face back">
-          <p class="note">${p.note}</p>
+          <p class="note">${note}</p>
         </div>
       </div>`;
     /* desktop flips on hover (CSS); touch devices flip on tap */
     if (!CAN_HOVER) card.addEventListener("click", () => card.classList.toggle("is-flipped"));
     return card;
+  }
+
+  /* shrink any caption that would overflow its frame so it always fits */
+  function fitNotes() {
+    document.querySelectorAll(".polaroid").forEach((card) => {
+      const back = card.querySelector(".face.back");
+      const note = card.querySelector(".note");
+      if (!note || !note.textContent.trim()) return;
+      note.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(note).fontSize);
+      let guard = 0;
+      while (note.scrollHeight > back.clientHeight && size > 11 && guard < 40) {
+        size -= 1;
+        note.style.fontSize = size + "px";
+        guard++;
+      }
+    });
   }
 
   /* how many masonry columns at the current width */
@@ -369,11 +388,18 @@
     PHOTOS.forEach((p, i) => cols[i % n].appendChild(makeCard(p, i)));
   }
 
-  buildWall();
+  function refresh() {
+    buildWall();
+    requestAnimationFrame(fitNotes);
+  }
+
+  refresh();
+  /* re-fit once the handwriting font has loaded (it changes text height) */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNotes);
   let resizeTimer;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(buildWall, 150);
+    resizeTimer = setTimeout(refresh, 150);
   });
 </script>
 </body>
